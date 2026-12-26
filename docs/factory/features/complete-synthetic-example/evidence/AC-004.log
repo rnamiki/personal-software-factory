@@ -1,0 +1,12 @@
+Contract ID: AC-004
+Date: 2026-12-27
+確認方法: 読み戻し確認（README.md の「## 合成例」セクションとリンク先ファイル存在の突合）
+対象: README.md（L62-L69）
+結果: pass
+
+確認詳細:
+- README.md の「## 合成例」セクションに以下4件のリンクが存在することを確認:
+  - `[request](examples/synthetic-feature/request.md)` -> ファイル存在確認済み
+  - `[contract](examples/synthetic-feature/contract.md)` -> ファイル存在確認済み
+  - `[review](examples/synthetic-feature/review.md)` -> ファイル存在確認済み
+  - `[report](examples/synthetic-feature/report.md)` -> ファイル存在確認済み

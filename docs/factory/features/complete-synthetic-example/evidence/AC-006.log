@@ -1,0 +1,20 @@
+Contract ID: AC-006
+Date: 2026-12-27
+確認方法: Requester による人間判定および指摘事項（AC-003.png 実PNG化）の修正確認
+対象:
+- examples/synthetic-feature/request.md
+- examples/synthetic-feature/contract.md
+- examples/synthetic-feature/evidence/AC-001.log
+- examples/synthetic-feature/evidence/AC-002.log
+- examples/synthetic-feature/evidence/AC-003.png
+- examples/synthetic-feature/evidence/AC-005.log
+- examples/synthetic-feature/review.md
+- examples/synthetic-feature/report.md
+- README.md
+結果: pass（修正後採用の条件を満たしたため）
+
+確認詳細:
+- Requester の判断: 「AC-003.pngが気になる。直してから採用して」
+- 修正内容: examples/synthetic-feature/evidence/AC-003.png をテキストプレースホルダから実PNG画像（960x360、7049 bytes）へ差し替え済み。
+- 修正後の確認: 画像内に `Synthetic example evidence`、`AC-003: print sheet preview placeholder`、`This image is synthetic and contains no real data.` が明記されていることを確認。
+- 上記修正の完了により、修正後に採用する条件を満たしたため `pass` とする。

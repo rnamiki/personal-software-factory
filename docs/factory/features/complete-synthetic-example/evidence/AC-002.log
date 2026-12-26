@@ -1,0 +1,18 @@
+Contract ID: AC-002
+Date: 2026-12-27
+確認方法: 読み戻し確認（既存 contract.md の参照先と配置ファイルの突合）
+対象:
+- examples/synthetic-feature/contract.md
+- examples/synthetic-feature/evidence/AC-001.log
+- examples/synthetic-feature/evidence/AC-002.log
+- examples/synthetic-feature/evidence/AC-003.png
+- examples/synthetic-feature/evidence/AC-005.log
+結果: pass
+
+確認詳細:
+- examples/synthetic-feature/contract.md の受け入れ基準表で参照されている証拠ファイル4件すべてが存在することを確認:
+  1. examples/synthetic-feature/evidence/AC-001.log（15行）
+  2. examples/synthetic-feature/evidence/AC-002.log（16行）
+  3. examples/synthetic-feature/evidence/AC-003.png（実PNG）
+  4. examples/synthetic-feature/evidence/AC-005.log（16行）
+- なお、AC-004 の参照先は report.md であり、既存ファイル examples/synthetic-feature/report.md が存在する。

@@ -1,0 +1,16 @@
+Synthetic example evidence
+Notice: これは合成例（フィクション）の確認結果であり、実在するテスト実行ログではありません。
+
+Contract ID: AC-005
+Criterion: 共通項目の表示名が画面と印刷で一致する
+Judgment: machine（自動テスト・合成記録）
+Commit: example-final
+Run: RV-001 修正後の再確認（Fix iteration 1 後）
+Result: PASS (synthetic)
+
+[synthetic test run]
+- context: RV-001（src/print.js:42 における共通項目表示名の不一致）修正後の再テスト
+- case: 共通項目を含む一覧で画面表示名と印刷シート表示名が完全一致すること -> PASS (synthetic)
+- case: 共通項目がない一覧でも見出し構成が崩れないこと -> PASS (synthetic)
+
+Summary: 2/2 checks passed (synthetic example only, not a real execution result).

@@ -1,0 +1,15 @@
+Synthetic example evidence
+Notice: これは合成例（フィクション）の確認結果であり、実在するテスト実行ログではありません。
+
+Contract ID: AC-001
+Criterion: 印刷時に操作用ボタンが表示されない
+Judgment: machine（自動テスト・合成記録）
+Commit: example-final
+Result: PASS (synthetic)
+
+[synthetic test run]
+- case: 印刷用ビューの描画時に操作用ボタン要素が非表示または出力対象外であること -> PASS (synthetic)
+- case: 項目が0件の場合でも操作用ボタンが表示されず空表の見出しのみ描画されること -> PASS (synthetic)
+- case: 認証が切れている場合に印刷シートが残らないこと -> PASS (synthetic)
+
+Summary: 3/3 checks passed (synthetic example only, not a real execution result).

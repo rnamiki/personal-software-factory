@@ -1,0 +1,16 @@
+Synthetic example evidence
+Notice: これは合成例（フィクション）の確認結果であり、実在するテスト実行ログではありません。
+
+Contract ID: AC-002
+Criterion: 対象外のセルは空欄ではなく対象外記号になる
+Judgment: machine（自動テスト・合成記録）
+Commit: example-final
+Run: 修正後の再確認（Fix iteration 1 後）
+Result: PASS (synthetic)
+
+[synthetic test run]
+- case: 対象外フラグ付きのセルが空文字列ではなく対象外記号で出力されること -> PASS (synthetic)
+- case: 対象項目と対象外項目が混在する行で対象外セルのみ対象外記号になること -> PASS (synthetic)
+- case: 項目が0件の場合に例外が発生しないこと -> PASS (synthetic)
+
+Summary: 3/3 checks passed (synthetic example only, not a real execution result).

@@ -1,6 +1,6 @@
 ---
 title: Personal Software Factory
-updated: 2026-12-26
+updated: 2026-12-27
 status: draft
 ---
 
@@ -61,6 +61,9 @@ deploy がないプロジェクトでは、ワークフローの DEPLOY と PROD
 
 ## 合成例
 
+一覧の印刷シートを題材に、`request` から `contract`、`evidence`、`review`、`report` まで一連の流れを追える合成例です。
+
+- [request](examples/synthetic-feature/request.md)
 - [contract](examples/synthetic-feature/contract.md)
 - [review](examples/synthetic-feature/review.md)
 - [report](examples/synthetic-feature/report.md)

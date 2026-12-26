@@ -1,0 +1,43 @@
+Contract ID: AC-007
+Date: 2026-12-27
+確認方法: `git status`（および `git status -u`）と `git diff` の実行結果確認
+対象: リポジトリ全体の変更・未追跡ファイル
+結果: pass
+
+許可範囲（contract.md より）:
+- README.md
+- examples/synthetic-feature/**
+- docs/factory/features/complete-synthetic-example/**
+
+変更禁止範囲（contract.md より）:
+- LICENSE
+- templates/**
+- docs/*.md（docs/factory/** を除く）
+- .github/**
+
+git status / git status -u 実出力要約:
+- ブランチ: compare/psf-s1
+- modified（unstaged）:
+  - README.md
+- untracked:
+  - docs/factory/features/complete-synthetic-example/contract.md
+  - docs/factory/features/complete-synthetic-example/report.md
+  - docs/factory/features/complete-synthetic-example/request.md
+  - docs/factory/features/complete-synthetic-example/evidence/AC-001.log
+  - docs/factory/features/complete-synthetic-example/evidence/AC-002.log
+  - docs/factory/features/complete-synthetic-example/evidence/AC-003.log
+  - docs/factory/features/complete-synthetic-example/evidence/AC-004.log
+  - docs/factory/features/complete-synthetic-example/evidence/AC-005.log
+  - docs/factory/features/complete-synthetic-example/evidence/AC-006.log
+  - docs/factory/features/complete-synthetic-example/evidence/AC-007.log
+  - docs/factory/features/complete-synthetic-example/evidence/AC-008.log
+  - examples/synthetic-feature/evidence/AC-001.log
+  - examples/synthetic-feature/evidence/AC-002.log
+  - examples/synthetic-feature/evidence/AC-003.png
+  - examples/synthetic-feature/evidence/AC-005.log
+  - examples/synthetic-feature/request.md
+
+git diff 実出力要約:
+- 差分対象は `README.md` のみ（+4行 / -1行: updated 日付更新および「## 合成例」への説明文と `request` リンク追記）。
+- 既存 `examples/synthetic-feature/contract.md`、`examples/synthetic-feature/review.md`、`examples/synthetic-feature/report.md` は差分に含まれていない。
+- 変更禁止範囲（`LICENSE`、`templates/**`、`docs/*.md`、`.github/**`）への変更は一切ない。

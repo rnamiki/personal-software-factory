@@ -1,0 +1,20 @@
+Contract ID: AC-005
+Date: 2026-12-27
+確認方法: 読み戻し確認（追加・変更ファイルの全文目視確認）
+対象（既読範囲・変更一覧）:
+- README.md（変更差分および全文）
+- examples/synthetic-feature/request.md（新規）
+- examples/synthetic-feature/evidence/AC-001.log（新規）
+- examples/synthetic-feature/evidence/AC-002.log（新規）
+- examples/synthetic-feature/evidence/AC-003.png（新規）
+- examples/synthetic-feature/evidence/AC-005.log（新規）
+- docs/factory/features/complete-synthetic-example/request.md（新規）
+- docs/factory/features/complete-synthetic-example/contract.md（新規）
+- docs/factory/features/complete-synthetic-example/report.md（新規・更新）
+- docs/factory/features/complete-synthetic-example/evidence/AC-001.log〜AC-008.log（新規）
+結果: pass
+
+確認詳細:
+- 上記の既読範囲において、人名・企業名等の固有名詞、特定サービス名、実在プロジェクト名、ローカル絶対パス等の内部パス、秘密情報・実データが含まれていないことを確認。
+- 公開向け成果物（README.md、examples/synthetic-feature/**）に特定モデル名が含まれていないことを確認。
+- 補足: docs/factory/features/complete-synthetic-example/report.md の実行・レビュー記録欄には、本タスク指示に基づき実行実績および運用上の教訓としてロール・実行区分（Orchestrator / Neon Medium / Carbon High）を簡潔に記録している。

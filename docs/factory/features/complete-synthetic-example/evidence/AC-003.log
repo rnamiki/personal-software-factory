@@ -1,0 +1,27 @@
+Contract ID: AC-003
+Date: 2026-12-27
+確認方法: 読み戻し確認（テキスト証拠3件の冒頭・本文目視、および実PNG画像の表示確認）
+対象:
+- examples/synthetic-feature/evidence/AC-001.log
+- examples/synthetic-feature/evidence/AC-002.log
+- examples/synthetic-feature/evidence/AC-003.png
+- examples/synthetic-feature/evidence/AC-005.log
+結果: pass
+
+確認詳細:
+- examples/synthetic-feature/evidence/AC-001.log:
+  - 1行目: `Synthetic example evidence`
+  - 2行目: 合成例（フィクション）の確認結果であり実在するテスト実行ログではない旨を明記
+- examples/synthetic-feature/evidence/AC-002.log:
+  - 1行目: `Synthetic example evidence`
+  - 2行目: 合成例（フィクション）の確認結果であり実在するテスト実行ログではない旨を明記
+- examples/synthetic-feature/evidence/AC-003.png:
+  - 実PNG画像（960x360、7049 bytes）へ差し替え済みであることを確認（画像表示可能）
+  - 画像内テキスト:
+    - `Synthetic example evidence`
+    - `AC-003: print sheet preview placeholder`
+    - `This image is synthetic and contains no real data.`
+  - テキストプレースホルダに起因する拡張子と内容の不一致リスクは解消済み
+- examples/synthetic-feature/evidence/AC-005.log:
+  - 1行目: `Synthetic example evidence`
+  - 2行目: 合成例（フィクション）の確認結果であり実在するテスト実行ログではない旨を明記

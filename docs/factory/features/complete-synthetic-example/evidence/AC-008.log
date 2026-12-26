@@ -1,0 +1,19 @@
+Contract ID: AC-008
+Date: 2026-12-27
+確認方法: `git status`（および `git status -u`）・`git diff` の実行結果確認＋既存ファイル読み戻し確認
+対象:
+- examples/synthetic-feature/contract.md
+- examples/synthetic-feature/review.md
+- examples/synthetic-feature/report.md
+結果: pass
+
+git status / git status -u 実出力要約:
+- tracked ファイルの変更は `README.md` のみ。
+- `examples/synthetic-feature/contract.md`、`examples/synthetic-feature/review.md`、`examples/synthetic-feature/report.md` はいずれも modified / deleted / renamed に現れていない。
+
+git diff 実出力要約:
+- `git diff` の出力は `diff --git a/README.md b/README.md` のみ。
+- 既存 `examples/synthetic-feature/contract.md`、`examples/synthetic-feature/review.md`、`examples/synthetic-feature/report.md` は差分にない（完全無変更）。
+
+読み戻し確認:
+- 3ファイルとも既存の題材「一覧の印刷シート」および記述内容・意味が不変であることを確認済み。

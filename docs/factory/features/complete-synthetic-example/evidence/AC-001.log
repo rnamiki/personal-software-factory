@@ -1,0 +1,18 @@
+Contract ID: AC-001
+Date: 2026-12-27
+確認方法: 読み戻し確認（対象ファイル全文の目視確認）
+対象: examples/synthetic-feature/request.md
+結果: pass
+
+確認詳細:
+- ファイル存在: 確認済み（全45行）
+- frontmatter: title ("Synthetic feature request"), updated (2026-12-27), status (example) を確認
+- 必須見出し:
+  - `# Request: 一覧の印刷シート`
+  - `## 欲しい結果`
+  - `## 背景`
+  - `## 非目標`
+  - `## 制約`
+  - `## 初期リスク階層`
+  - `## 未決定事項`
+- 題材一致: 既存合成例（contract.md / review.md / report.md）の題材「一覧の印刷シート」と一致することを確認
