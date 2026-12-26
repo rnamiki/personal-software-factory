@@ -4,6 +4,8 @@ updated: YYYY-MM-DD
 status: draft
 base_commit: "<commit-sha>"
 risk_tier: T1
+independence_level: same-family-isolated # T0/T1: same-family-isolated | T2: cross-family | T3: human-only
+fix_iteration_limit: 2
 ---
 
 # Acceptance Contract
@@ -23,6 +25,33 @@ risk_tier: T1
 ## 変更してはいけない範囲
 
 - `<path-or-pattern>`
+
+## リスク階層と独立性
+
+- Risk tier: `T0 | T1 | T2 | T3`
+- Independence level: `same-family-isolated | cross-family | human-only`（文脈・権限・入力・証拠の分離は全階層必須。モデル系統分離は T2 以上で必須、T3 は自動合格にしない）
+- Unverified handling: `<階層に応じた方針: T0=warn可 / T1=軽微のみwarn可・重大は停止 / T2=原則block・残リスク明示承認時のみ進行 / T3=自動化しない>`
+
+## 機械的エスカレーション条件（Escalation triggers）
+
+次のいずれかに該当したら、自己申告の階層に関係なく昇格・停止します。
+
+- 認証、権限、設定、マイグレーション、秘密情報に近いパスへの接触
+- 契約外パスの変更
+- 外部送信、削除、課金、公開範囲の変更
+- 階層上許容されない未確認項目の残存
+- テストやレビューの重大失敗、作業ツリーの汚れ、証拠と commit の不一致
+- 修正反復が上限（2回）を超え3回目に入る場合
+
+## レビュー入力パッケージ（Review input packet）
+
+独立レビューへ渡す入力は次の5点に限定し、実装者の説明や会話履歴は渡しません。
+
+- Contract: `<path-and-hash>`
+- Base commit: `<commit-sha>`
+- Diff: `<base>..<head>`
+- Evidence: `<paths>`
+- Changed files: `<file-list-or-path>`
 
 ## 受け入れ基準
 
@@ -52,7 +81,7 @@ risk_tier: T1
 
 - Time budget: <上限>
 - Token / cost budget: <上限>
-- Fix iterations: 2
+- Fix iteration count limit: 2（修正は最大2回まで。3回目に入る場合は停止し、契約・方針・リスク階層を見直す）
 
 ## ロールバック
 

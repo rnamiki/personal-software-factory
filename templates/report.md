@@ -4,6 +4,10 @@ updated: YYYY-MM-DD
 status: draft
 base_commit: "<commit-sha>"
 final_commit: "<commit-sha>"
+risk_tier: T1
+final_risk_tier: T1
+independence_level: same-family-isolated # same-family-isolated | cross-family | partial | human-only
+fix_iteration_count: 0 # 0..2（最大2回）
 ---
 
 # Report
@@ -12,6 +16,12 @@ final_commit: "<commit-sha>"
 
 - Result: shipped | merged | stopped | rolled-back
 - Summary: <結果>
+
+## リスク階層とエスカレーション
+
+- Initial risk tier: `T0 | T1 | T2 | T3`
+- Final risk tier: `T0 | T1 | T2 | T3`
+- Escalation triggers: `none | <該当した機械的エスカレーション条件と対応>`
 
 ## 契約基準ごとの合否
 
@@ -24,7 +34,8 @@ final_commit: "<commit-sha>"
 ## レビュー
 
 - Reviewer role: <role>
-- Model family: <family>
+- Model family: <same-family | cross-family>
+- Review input packet: contract (`<path-and-hash>`), base commit (`<commit-sha>`), diff (`<base>..<head>`), evidence (`<paths>`), changed files (`<list-or-path>`) ※実装者説明は非混入
 - Findings: <件数と重大度>
 - Accepted findings: <件数>
 - Rejected findings: <件数と理由>
@@ -32,10 +43,10 @@ final_commit: "<commit-sha>"
 ## 実行記録
 
 - Implementer role: <role>
-- Model family: <family>
+- Model family: <family-category>
 - Duration: <時間>
 - Token / cost: <実測>
-- Fix iterations: <回数>
+- Fix iteration count: `<0 | 1 | 2>` / 2（3回目到達時の契約・方針・階層見直し: `none | <内容>`）
 
 ## 本番確認
 
@@ -43,9 +54,10 @@ final_commit: "<commit-sha>"
 - Verification: <確認方法と結果>
 - Rollback: <実施有無>
 
-## 未確認と残リスク
+## 未確認と残リスク（Unverified handling）
 
-- <項目、理由、影響、次に確認する条件>
+- Unverified handling: `none | warn | block | human-approved`
+- 詳細: <項目、理由、影響、次に確認する条件>
 
 ## 承認記録
 
@@ -57,8 +69,9 @@ final_commit: "<commit-sha>"
 
 ## 独立性
 
-- Level: full | partial
-- Reason: <部分的である理由>
+- Independence level: `same-family-isolated | cross-family | partial | human-only`
+- Four-axis isolation (context / permission / input / evidence): `yes | no`
+- Reason: <部分的である理由、または階層に対して満たした根拠>
 
 ## 学び
 
