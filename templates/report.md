@@ -2,7 +2,7 @@
 title: "<案件名> report"
 updated: YYYY-MM-DD
 status: draft
-adoption_status: ready-to-adopt # ready-to-adopt | adopted | not-adopted
+adoption_status: ready-to-adopt # approval-waiting | ready-to-adopt | adopted | not-adopted
 base_commit: "<commit-sha>"
 final_commit: "<commit-sha>"
 verified_at: "YYYY-MM-DDTHH:MM:SS+09:00"
@@ -17,11 +17,11 @@ fix_iteration_count: 0 # 0..2（最大2回）
 ## 結論
 
 - Result: shipped | merged | stopped | rolled-back
-- Adoption status: `ready-to-adopt | adopted | not-adopted`
+- Adoption status: `approval-waiting | ready-to-adopt | adopted | not-adopted`
 - Adopted record: `<採用時刻・採用先・採用確認者（adoption_status が adopted の場合は必須。未採用なら n/a）>`
 - Summary: <結果>
 
-採用が完了した案件は `adoption_status` を `adopted` にして採用記録を明示したうえで閉じ、`ready-to-adopt`（採用準備完了・未採用）の状態と明確に分離します。
+採用が完了した案件は `adoption_status` を `adopted` にして採用記録を明示したうえで閉じます。T2 の個別判断待ち状態は `approval-waiting` とし、必要な判断・承認が揃った `ready-to-adopt`（採用準備完了・未採用）および `adopted` と明確に分離します。
 
 ## 確認時点
 
@@ -58,6 +58,7 @@ fix_iteration_count: 0 # 0..2（最大2回）
 - Implementer role: <role>
 - Model family: `<family-category | human-only | n/a>`（人間のみの実装は `human-only`、非該当・未実施は `n/a`）
 - Fix iteration count: `<0 | 1 | 2>` / 2（3回目到達時の契約・方針・階層見直し: `none | <内容>`）
+- Connection timeout handling: `none | <SSH・接続タイムアウト発生時の状態確認結果（実行継続中／完了済み／異常終了・未着手）と再試行判断>`
 
 ## 測定
 
