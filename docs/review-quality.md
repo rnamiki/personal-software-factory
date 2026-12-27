@@ -12,19 +12,19 @@ status: draft
 
 | 軸 | 条件 | 適用 |
 |---|---|---|
-| 文脈 | 実装者の会話履歴や説明を渡さない（別会話で実行する） | 全階層必須 |
-| 権限 | レビュアーは読み取り専用 | 全階層必須 |
-| 入力 | 契約、base commit、diff、evidence、変更ファイル一覧だけを渡す | 全階層必須 |
-| 証拠 | 所見を契約ID、場所、再現手順、期待と実際へ紐づける | 全階層必須 |
-| モデル系統 | 実装とレビューで別系統を使う | リスク比例（T0/T1は同系統可、T2は必須） |
+| 文脈 | 実装者の会話履歴や説明を渡さない（別会話で実行する） | 全階層必須（S1から必須） |
+| 権限 | レビュアーは読み取り専用 | 全階層必須（S1から必須） |
+| 入力 | 契約、base commit、diff、evidence、変更ファイル一覧だけを渡す | S2以降で全階層必須 |
+| 証拠 | 所見を契約ID、場所、再現手順、期待と実際へ紐づける | S2以降で全階層必須 |
+| モデル系統 | 実装とレビューで別系統を使う | リスク比例（S2以降：T0/T1は同系統可、T2は必須） |
 
-文脈・権限・入力・証拠の4軸分離は全階層で必須とします。モデル系統の分離はリスク階層に比例させ、T0/T1 は別会話・読み取り専用であれば同系統可、T2 は別系統必須、T3 は自動合格にしません。
+S1（成果物の型）では文脈分離と読み取り専用を最小要件とし、文脈・権限・入力・証拠の4軸分離は S2 以降で全階層必須とします。モデル系統の分離はリスク階層に比例させ、T0/T1 は別会話・読み取り専用であれば同系統可、T2 は別系統必須、T3 は自動合格にしません。
 
 ## レビュー入力パッケージ
 
 独立レビューへ渡す入力は、次の5点だけに固定します。
 
-1. 契約（承認済み `contract` とそのハッシュ）
+1. 契約（承認済み `contract` とそのハッシュ。ハッシュ値は承認時点の全文バイト列に対する SHA-256 とし、`contract.md` 本文ではなく契約外の承認記録・`report.md`・本パッケージ側へ記録する）
 2. `base commit`
 3. `diff`（`base..head`）
 4. `evidence`（機械ゲート出力・ログ・検証成果物）
@@ -101,11 +101,36 @@ status: draft
 
 ## 機械可読レビュー
 
-レビュー結果は人間向けの要約だけでなく、後段のゲートや集計処理が自動判定できる機械可読な固定表記で出力します。
+レビュー結果は人間向けの要約だけでなく、後段のゲートや集計処理が自動判定できる機械可読な固定表記で出力します。本節を固定表記の正本スキーマとし、実装例は `templates/review.md` とします。
 
-- `decision`（`approve` / `request-changes` / `blocked`）と重大度別の所見件数（`blocker` / `major` / `minor` / `question` / `total`）を固定形式で明記する
-- 所見一覧は契約ID・重大度・場所・期待・実際・再現手順を欠落なく構造化して記録する
+### 正本スキーマ
+
+1. **frontmatter 必須キー**
+   - `decision`: `approve` | `request-changes` | `blocked`
+   - `findings_blocker`: 0以上の整数
+   - `findings_major`: 0以上の整数
+   - `findings_minor`: 0以上の整数
+   - `findings_question`: 0以上の整数
+   - `findings_total`: 0以上の整数（`findings_blocker + findings_major + findings_minor + findings_question`）
+
+2. **本文の結論（固定表記）2行**
+   ```markdown
+   - `decision`: `<approve | request-changes | blocked>`
+   - `findings_count`: `blocker=<n>, major=<n>, minor=<n>, question=<n>, total=<n>`
+   ```
+
+3. **所見一覧の構造化**
+   - 所見一覧は契約ID・重大度・場所・期待・実際・再現手順を欠落なく構造化して記録する
+
+### 件数・判定の整合ルール
+
+- `findings_total` および本文 `findings_count` の `total` は、各重大度の合計（`blocker + major + minor + question`）と一致させ、所見表の件数とも一致させる
+- frontmatter の `decision`・各 `findings_*` と、本文の `decision`・`findings_count` を完全一致させる
+- `findings_blocker >= 1` または `findings_major >= 1` の場合、`decision` に `approve` は指定しない（入力パッケージ自体は揃っているが個別基準の証拠が不足している場合は原則 `major` として計上し `request-changes` とする）
+- `findings_blocker == 0` かつ `findings_major == 0` かつ `findings_question == 0` であり、評価不能条件に該当しない場合のみ `approve` を指定できる（`findings_minor >= 1` のみの場合は `approve` とし followup を記録する）
+- 入力パッケージ自体（contract、base commit、diff、evidence、変更ファイル一覧）の欠落・不整合（commit 不一致等）で評価不能な場合、または未解決の `question` を含め判断材料不足により合否を決められない場合は `decision` を `blocked` とし、欠落内容と解除条件を明記する（解消まで `approve` にしない）
 - 固定表記が欠けている、または件数と判定値が矛盾しているレビュー結果は未完了として扱い、合格遷移させない
+- `report.md` に記録する `Review decision`、`findings_count`、および測定節の `Review findings` は、`review.md` の固定表記と一致させる
 
 ## 状態表示の分離（採用済みと未採用）
 

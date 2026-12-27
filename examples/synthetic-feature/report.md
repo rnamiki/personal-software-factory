@@ -49,6 +49,14 @@ final_commit: "example-final"
 
 - 実ブラウザの印刷プレビュー余白。次回実機確認時に見る。
 
+## 承認記録
+
+| 対象 | 承認者 | 承認時刻 | 待ち時間 | 備考 |
+|---|---|---|---|---|
+| contract | Requester | example-time | 未計測 | Contract hash: `example-sha256`（承認時点の `contract.md` 全文バイト列に対する例示値） |
+| merge | Orchestrator | example-time | 未計測 |  |
+| deploy | Orchestrator | example-time | 未計測 |  |
+
 ## 学び
 
 - 印刷系は機械判定だけでは足りず、hybrid 基準を最初から入れる方がよい。

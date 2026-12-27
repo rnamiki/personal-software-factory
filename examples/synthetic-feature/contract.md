@@ -48,7 +48,7 @@ risk_tier: T1
 - Contract approver: Requester
 - Merge approver: Orchestrator
 - Deploy approver: Orchestrator
-- Contract hash: `example-hash`
+- Contract hash record: `report.md` の承認記録および `review.md` のレビュー入力パッケージへ記録（ハッシュ値自体は `contract.md` 本文に書かず、承認時点の全文バイト列に対する SHA-256 を契約外へ記録する）
 
 ## 上限
 

@@ -43,7 +43,7 @@ forbidden_paths:
 ## リスク階層と独立性
 
 - Risk tier: `T0 | T1 | T2 | T3`
-- Independence level: `same-family-isolated | cross-family | human-only`（文脈・権限・入力・証拠の分離は全階層必須。モデル系統分離は T2 以上で必須、T3 は自動合格にしない）
+- Independence level: `same-family-isolated | cross-family | human-only`（S1は文脈分離＋読み取り専用が最小。文脈・権限・入力・証拠の4軸分離は S2 以降で全階層必須。モデル系統分離は T2 以上で必須、T3 は自動合格にしない）
 - Unverified handling: `<階層に応じた方針: T0=warn可 / T1=軽微のみwarn可・重大は停止 / T2=原則block・残リスク明示承認時のみ進行 / T3=自動化しない>`
 
 ## 機械的エスカレーション条件（Escalation triggers）
@@ -109,7 +109,7 @@ UI の統廃合や画面改修を行う場合は、実装着手前に画面ID・
 - Contract approver: <role-or-name>
 - Merge approver: <role-or-name>
 - Deploy approver: <role-or-name>
-- Contract hash: `<sha256>`
+- Contract hash record: `<契約外の記録場所への参照（承認記録・report.md・レビュー入力パッケージ等。ハッシュ値自体は contract.md 本文に書かない）>`
 
 ## 上限
 
@@ -126,7 +126,7 @@ UI の統廃合や画面改修を行う場合は、実装着手前に画面ID・
 
 ## 契約変更
 
-契約ハッシュは、承認時点の contract.md 全文に対する SHA-256 とします。基準、変更範囲、承認者、上限を変える場合は、変更理由、差分、再承認者を report または契約変更記録へ残します。
+契約ハッシュは、承認時点の `contract.md` 全文（正規化なしのバイト列）に対する SHA-256 とします。自己参照による不一致を避けるため、ハッシュ値自体は `contract.md` 本文内には記載せず、契約の外にある承認記録・`report.md`・レビュー入力パッケージへ記録します。基準、変更範囲、承認者、上限を変える場合は、変更理由、差分、再承認者、および更新後の契約ハッシュを `report.md` または契約変更記録へ残します。
 
 S1 の最小版では、基準表は ID・基準・判定・証拠の4列だけでもよい。重大度、未確認時の扱い、承認者、予算、ロールバックは T2 以上で必須とします。
 

@@ -29,14 +29,14 @@ findings_total: 1
 ## レビュー条件
 
 - Risk tier: `T0 | T1 | T2 | T3`
-- Independence level: `same-family-isolated | cross-family | partial | human-only`（文脈・権限・入力・証拠の4軸分離が原則。権限は読み取り専用。T0/T1 は同系統可、T2 は `cross-family` 必須、T3 は `human-only` で自動合格にしない。`partial` の場合は欠けている軸と理由を明記し、階層要件を満たさない限り合格遷移させない）
+- Independence level: `same-family-isolated | cross-family | partial | human-only`（S1は文脈分離＋読み取り専用が最小、文脈・権限・入力・証拠の4軸分離は S2 以降で全階層必須。T0/T1 は同系統可、T2 は `cross-family` 必須、T3 は `human-only` で自動合格にしない。`partial` の場合は欠けている軸と理由を明記し、段階・階層要件を満たさない限り合格遷移させない）
 - Fix iteration count: `<0 | 1 | 2>` / 2（3回目相当なら修正を続けず停止し、契約・方針・階層見直しを要求）
 - Escalation triggers: `none | <該当した機械的エスカレーション条件>`
 - Unverified handling: `none | warn | block | human-approval-required`（階層ルールに従い、未確認を合格扱いにしない）
 
 ## 結論（固定表記）
 
-機械可読な判定のため、次の固定キーと表記形式を崩さずに記載します。
+機械可読な判定のため、`docs/review-quality.md`（「機械可読レビュー」節）の正本スキーマに従い、次の固定キーと表記形式を崩さずに記載します。
 
 - `decision`: `request-changes` # `approve` | `request-changes` | `blocked`
 - `findings_count`: `blocker=0, major=1, minor=0, question=0, total=1`

@@ -64,7 +64,7 @@ risk_tier: T0
 - Contract approver: Requester
 - Merge approver: Requester
 - Deploy approver: 該当なし（deployなし）
-- Contract hash: 未計測（承認確定時に算出して記録）
+- Contract hash record: `docs/factory/features/complete-synthetic-example/report.md` の承認記録へ記録（ハッシュ値自体は `contract.md` 本文に書かず、承認時点の全文バイト列に対する SHA-256 を契約外へ記録する）
 
 ## 上限
 

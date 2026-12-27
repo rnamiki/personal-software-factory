@@ -53,9 +53,12 @@ fix_iteration_count: 0 # 0..2（最大2回）
 - Reviewer role: <role>
 - Model family: `same-family | cross-family | human-only | n/a`（人間のみの確認は `human-only`、非該当・未実施は `n/a`）
 - Review input packet: contract (`<path-and-hash>`), base commit (`<commit-sha>`), diff (`<base>..<head>`), evidence (`<paths>`), changed files (`<list-or-path>`) ※実装者説明は非混入
-- Findings: <件数と重大度>
+- Review decision: `approve | request-changes | blocked`
+- `findings_count`: `blocker=<n>, major=<n>, minor=<n>, question=<n>, total=<n>`
 - Accepted findings: <件数>
 - Rejected findings: <件数と理由>
+
+※ `Review decision`、`findings_count`、および下の「測定」節の `Review findings` は、`review.md` の固定表記（frontmatter および本文の `decision` / `findings_count`）と一致させます。
 
 ## 実行記録
 
@@ -73,7 +76,7 @@ fix_iteration_count: 0 # 0..2（最大2回）
 - Token / cost: `<実測 | unmeasured>`
 - Fix iterations: `<0 | 1 | 2>`
 - No-op / empty runs detected: `<回数>`
-- Review findings (blocker / major / minor / question): `<n> / <n> / <n> / <n>`
+- Review findings (blocker / major / minor / question / total): `<n> / <n> / <n> / <n> / <n>`
 - Accepted / rejected findings: `<採用件数> / <却下件数>`
 
 ## 本番確認
@@ -97,15 +100,15 @@ fix_iteration_count: 0 # 0..2（最大2回）
 
 | 対象 | 承認者 | 承認時刻 | 待ち時間 | 備考 |
 |---|---|---|---|---|
-| contract | <role> | <time> | <duration> |  |
+| contract | <role> | <time> | <duration> | Contract hash: `<sha256>`（承認時点の `contract.md` 全文バイト列） |
 | merge | <role> | <time> | <duration> |  |
 | deploy | <role> | <time> | <duration> |  |
 
 ## 独立性
 
 - Independence level: `same-family-isolated | cross-family | partial | human-only`
-- Four-axis isolation (context / permission / input / evidence): `yes | no`
-- Reason: <部分的である理由、または階層に対して満たした根拠>
+- Four-axis isolation (context / permission / input / evidence): `yes | no`（S1は文脈分離＋読み取り専用が最小、4軸分離は S2 以降で全階層必須）
+- Reason: <部分的である理由、または段階・階層に対して満たした根拠>
 
 ## 学び
 
