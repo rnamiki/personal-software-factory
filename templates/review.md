@@ -53,6 +53,7 @@ findings_total: 1
   - 入力パッケージ自体（contract、base commit、diff、evidence、変更ファイル一覧）の欠落・不整合（commit 不一致等）で評価不能な場合
   - 未解決の `question` を含め、判断材料不足により合否を決められない場合（`question` が未回答のまま放置される場合は `major` へ引き上げを検討する）
 - 固定表記の欠落、または件数と判定値の矛盾があるレビュー結果は未完了として扱い、合格遷移させない
+- レビューの `approve` は採用準備完了（`ready-to-adopt`）の条件であり、採用済み（`adopted`）そのものを意味しない。採用完了時は別途 `report` に `adopted` 状態と採用記録を明示して閉じる
 
 ## 所見
 

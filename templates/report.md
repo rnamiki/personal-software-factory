@@ -2,6 +2,7 @@
 title: "<案件名> report"
 updated: YYYY-MM-DD
 status: draft
+adoption_status: ready-to-adopt # ready-to-adopt | adopted | not-adopted
 base_commit: "<commit-sha>"
 final_commit: "<commit-sha>"
 verified_at: "YYYY-MM-DDTHH:MM:SS+09:00"
@@ -16,7 +17,11 @@ fix_iteration_count: 0 # 0..2（最大2回）
 ## 結論
 
 - Result: shipped | merged | stopped | rolled-back
+- Adoption status: `ready-to-adopt | adopted | not-adopted`
+- Adopted record: `<採用時刻・採用先・採用確認者（adoption_status が adopted の場合は必須。未採用なら n/a）>`
 - Summary: <結果>
+
+採用が完了した案件は `adoption_status` を `adopted` にして採用記録を明示したうえで閉じ、`ready-to-adopt`（採用準備完了・未採用）の状態と明確に分離します。
 
 ## 確認時点
 
