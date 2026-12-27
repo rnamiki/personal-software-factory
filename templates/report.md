@@ -4,6 +4,7 @@ updated: YYYY-MM-DD
 status: draft
 base_commit: "<commit-sha>"
 final_commit: "<commit-sha>"
+verified_at: "YYYY-MM-DDTHH:MM:SS+09:00"
 risk_tier: T1
 final_risk_tier: T1
 independence_level: same-family-isolated # same-family-isolated | cross-family | partial | human-only
@@ -16,6 +17,13 @@ fix_iteration_count: 0 # 0..2（最大2回）
 
 - Result: shipped | merged | stopped | rolled-back
 - Summary: <結果>
+
+## 確認時点
+
+- Verified at: `<YYYY-MM-DDTHH:MM:SS+09:00>`
+- Verified commit: `<commit-sha>`
+- Environment / scope: `<確認した環境・対象ブランチ・条件>`
+- Commit match (evidence == HEAD): `yes | no`
 
 ## リスク階層とエスカレーション
 
@@ -34,7 +42,7 @@ fix_iteration_count: 0 # 0..2（最大2回）
 ## レビュー
 
 - Reviewer role: <role>
-- Model family: <same-family | cross-family>
+- Model family: `same-family | cross-family | human-only | n/a`（人間のみの確認は `human-only`、非該当・未実施は `n/a`）
 - Review input packet: contract (`<path-and-hash>`), base commit (`<commit-sha>`), diff (`<base>..<head>`), evidence (`<paths>`), changed files (`<list-or-path>`) ※実装者説明は非混入
 - Findings: <件数と重大度>
 - Accepted findings: <件数>
@@ -43,10 +51,21 @@ fix_iteration_count: 0 # 0..2（最大2回）
 ## 実行記録
 
 - Implementer role: <role>
-- Model family: <family-category>
-- Duration: <時間>
-- Token / cost: <実測>
+- Model family: `<family-category | human-only | n/a>`（人間のみの実装は `human-only`、非該当・未実施は `n/a`）
 - Fix iteration count: `<0 | 1 | 2>` / 2（3回目到達時の契約・方針・階層見直し: `none | <内容>`）
+
+## 測定
+
+実測値と未計測（`unmeasured`）を区別して記録します。
+
+- Duration (total): `<実測 | unmeasured>`
+- Approval count: `<回数 | unmeasured>`
+- Approval wait time: `<合計待ち時間 | unmeasured>`
+- Token / cost: `<実測 | unmeasured>`
+- Fix iterations: `<0 | 1 | 2>`
+- No-op / empty runs detected: `<回数>`
+- Review findings (blocker / major / minor / question): `<n> / <n> / <n> / <n>`
+- Accepted / rejected findings: `<採用件数> / <却下件数>`
 
 ## 本番確認
 
@@ -56,8 +75,14 @@ fix_iteration_count: 0 # 0..2（最大2回）
 
 ## 未確認と残リスク（Unverified handling）
 
+未確認がない場合は `none` と明記します。未確認がある場合は合格扱いにせず、次を記録します。
+
 - Unverified handling: `none | warn | block | human-approved`
-- 詳細: <項目、理由、影響、次に確認する条件>
+- Unverified count: `<件数>`
+
+| 項目 / AC | 未確認の理由 | 影響・残リスク | 扱い | 次に確認する条件 |
+|---|---|---|---|---|
+| `<AC-ID または項目>` | `<理由>` | `<影響>` | `warn \| block \| human-approved` | `<確認条件>` |
 
 ## 承認記録
 

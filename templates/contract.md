@@ -6,6 +6,10 @@ base_commit: "<commit-sha>"
 risk_tier: T1
 independence_level: same-family-isolated # T0/T1: same-family-isolated | T2: cross-family | T3: human-only
 fix_iteration_limit: 2
+allowed_paths:
+  - "<relative/path/or/glob>"
+forbidden_paths:
+  - "<relative/path/or/glob>"
 ---
 
 # Acceptance Contract
@@ -18,13 +22,23 @@ fix_iteration_limit: 2
 
 - <やらないこと>
 
-## 変更してよい範囲
+## 変更してよい範囲（機械可読）
 
-- `<path-or-pattern>`
+フロントマターの `allowed_paths` と一致させます。リポジトリ相対パスまたは glob パターンで1行1項目とし、契約外変更の機械判定および並行実行時の許可パス重複検知に使います。
 
-## 変更してはいけない範囲
+```yaml
+allowed_paths:
+  - "<relative/path/or/glob>"
+```
 
-- `<path-or-pattern>`
+## 変更してはいけない範囲（機械可読）
+
+フロントマターの `forbidden_paths` と一致させます。
+
+```yaml
+forbidden_paths:
+  - "<relative/path/or/glob>"
+```
 
 ## リスク階層と独立性
 
@@ -55,12 +69,22 @@ fix_iteration_limit: 2
 
 ## 受け入れ基準
 
-| ID | 基準 | 判定 | 方法 | 証拠 | 重大度 | 未確認時 |
-|---|---|---|---|---|---|---|
-| AC-001 | <基準> | machine | <コマンド> | evidence/AC-001.log | blocker | block |
-| AC-002 | <基準> | human | <確認手順> | evidence/AC-002.png | major | block |
-| AC-003 | <基準> | hybrid | <機械採取＋人間判定> | evidence/AC-003.pdf | major | block |
-| AC-004 | <基準> | hybrid | <確認方法。未確認なら理由> | report.md | minor | warn |
+| ID | 基準 | 判定 | 方法 | 証拠 | 重大度 | 未確認時 | 対象 |
+|---|---|---|---|---|---|---|---|
+| AC-001 | <基準> | machine | <コマンド> | evidence/AC-001.log | blocker | block | `<path-or-area>` |
+| AC-002 | <基準> | human | <確認手順> | evidence/AC-002.png | major | block | `<path-or-area>` |
+| AC-003 | <基準> | hybrid | <機械採取＋人間判定> | evidence/AC-003.pdf | major | block | `<path-or-area>` |
+| AC-004 | <基準> | hybrid | <確認方法。未確認なら理由> | report.md | minor | warn | `<path-or-area>` |
+
+### AC属性の定義
+
+- `ID`: 契約内で一意の識別子（例: `AC-001`）。証拠・レビュー所見・レポートから参照する
+- `判定`: `machine`（機械検証のみ） | `human`（人間判定） | `hybrid`（機械採取＋人間判定）
+- `方法`: 実行コマンドまたは具体的な確認手順
+- `証拠`: 結果を保存する証拠パス（自己申告のみは不可）
+- `重大度`: `blocker` | `major` | `minor`
+- `未確認時`: `block`（未確認なら停止） | `warn`（階層上許容される場合のみ警告記録）
+- `対象`: 該当する機能領域または相対パス
 
 ## 異常系・境界値
 
